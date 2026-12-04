@@ -1,12 +1,20 @@
 import './course-card.css';
 
-export default function CourseCard(courseDetails) {
+export default function CourseCard({ title = "Unbekannt", lessons, price = 0, challenges = false, isSpecial = false, children }) {
 
     return (
     <div className="course-card">
-      <p>Kursname ist: {courseDetails.title}</p>
-      <p>Anzahl der Kurse ist: {courseDetails.lessons}</p>
-      <p>Preis ist: {courseDetails.price}€</p>
+      <h3>{title}</h3>
+      <p className="lessons-count">
+        {lessons === undefined ? "keine Lektionen" : `Lektionenanzahl: ${lessons}`}
+      </p>
+      
+      <div className="info">
+        {price === 0 ? <span className="free">kostenlos</span> : <span className="price">{price} Euro€</span>}
+        <span>{challenges ? "Enthält Herausforderungen" : "Enthält keine Herausforderungen"}</span>
+      </div>
+      {isSpecial && <span className="special">Special</span>}
+      {/* {children} */}
     </div>
   );
 
