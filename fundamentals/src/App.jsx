@@ -2,66 +2,39 @@ import './App.css'
 import CourseCard from './components/CourseCard.jsx'
 import Header from './components/layout/Header.jsx'
 import Footer from './components/layout/Footer.jsx'
-
+import courses from './data/courses.js'
 
 export default function App() {
-  
-  const htmlCourse = {
-    title: "HTML",
-    lessons: 30,
-    price: 15
-  }
 
-  const cssCourse = {
-    title: "CSS",
-    lessons: 20,
-    price: 0
-  }
+  //const numbers = [1, 2, 3, 4]
+  // const results = numbers.map((num) => {
+    // return num * 2
+  // }) // Map
 
-  const jsCourse = {
-    title: "JS",
-    lessons: 80,
-    price: 50
-  }
+  //const specialCourses = courses.filter((course) => course.isSpecial === true); // Filter
 
-  const reactCourse = {
-    title: "Reactjs",
-    lessons: 70,
-    price: 40
-  }
+  const bigCourses = courses.filter((course) => {
+    return course.lessons > 50; // Empty List
+  });
 
-  const gitCourse = {
-    title: "Git",
-    lessons: 10,
-    price: 0
-  }
-
-  const tsCourse = {
-    title: "TypeScript",
-    lessons: 40,
-    price: 30
-  }
 
   return (
     <>
       <Header />
 
       <main>
-        <div className="courses" id="courses">
+           {bigCourses.length > 0 ? (
+            
+            <div className="courses" id="courses">
+              {bigCourses.map((course) => {
+                return <CourseCard key={course.id} {...course}/>;
+              })}
+            </div>
 
-        <CourseCard {...htmlCourse} challenges={true} isSpecial={true}>
-          {/* <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">Learn HTML</a> */}
-        </CourseCard>
-        <CourseCard {...cssCourse} challenges={false} isSpecial={false} />
-        <CourseCard {...jsCourse} challenges={true} isSpecial={true}>
-          {/* <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">Learn JavaScript</a> */}
-        </CourseCard>
-        {/* <CourseCard {...reactCourse} /> */}
-        <CourseCard {...gitCourse} />
-        {/* <CourseCard {...tsCourse} /> */}
+            ) : (
+              <div>Keine größere Lektionnen</div>
+            )}
 
-        {/* <CourseCard title="Python" /> */}
-        </div>
       </main>
 
       <Footer />

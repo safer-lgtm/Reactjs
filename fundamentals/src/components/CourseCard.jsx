@@ -1,9 +1,9 @@
 import './course-card.css';
 
-export default function CourseCard({ title = "Unbekannt", lessons, price = 0, challenges = false, isSpecial = false, children }) {
+export default function CourseCard({ id, title = "Unbekannt", lessons, price = 0, challenges = false, isSpecial = false, children }) {
 
     return (
-    <div className="course-card">
+    <div className="course-card" id={`card-${id}`}>
       <h3>{title}</h3>
       <p className="lessons-count">
         {lessons === undefined ? "keine Lektionen" : `Lektionenanzahl: ${lessons}`}
